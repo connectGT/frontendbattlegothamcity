@@ -1,0 +1,2 @@
+﻿app/components/Scene/FallingObjects.tsx(54,7): error TS2322: Type '{ children: Element; ref: RefObject<RigidBody[] | null>; positions: Float32Array<ArrayBuffer>; rotations: Float32Array<ArrayBuffer>; colliders: "cuboid"; }' is not assignable to type 'IntrinsicAttributes & InstancedRigidBodiesProps'.
+  Property 'positions' does not exist on type 'IntrinsicAttributes & InstancedRigidBodiesProps'. Did you mean 'position'?

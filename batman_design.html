@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-dim": "#efc900",
+                        "background": "#0c0e12",
+                        "on-tertiary-fixed-variant": "#570093",
+                        "tertiary-container": "#a130fd",
+                        "tertiary": "#c280ff",
+                        "surface-container-lowest": "#000000",
+                        "on-primary": "#005762",
+                        "outline-variant": "#46484c",
+                        "primary-fixed-dim": "#00d4ec",
+                        "surface-container-highest": "#22262b",
+                        "on-surface": "#f8f9fe",
+                        "primary": "#81ecff",
+                        "on-tertiary-fixed": "#280047",
+                        "tertiary-fixed-dim": "#c687ff",
+                        "on-secondary-fixed": "#453900",
+                        "surface-dim": "#0c0e12",
+                        "surface-bright": "#282c32",
+                        "on-background": "#f8f9fe",
+                        "tertiary-dim": "#a435ff",
+                        "inverse-primary": "#006976",
+                        "surface": "#0c0e12",
+                        "tertiary-fixed": "#d09aff",
+                        "secondary-container": "#705d00",
+                        "on-tertiary": "#33005a",
+                        "secondary-fixed": "#ffd709",
+                        "inverse-on-surface": "#535559",
+                        "on-secondary": "#5b4b00",
+                        "on-error-container": "#ffb2b9",
+                        "on-primary-fixed": "#003840",
+                        "surface-container-low": "#111417",
+                        "surface-container": "#171a1e",
+                        "inverse-surface": "#f8f9fe",
+                        "on-primary-container": "#004d57",
+                        "surface-tint": "#81ecff",
+                        "primary-container": "#00e3fd",
+                        "on-surface-variant": "#a9abb0",
+                        "on-primary-fixed-variant": "#005762",
+                        "secondary-fixed-dim": "#efc900",
+                        "on-error": "#490013",
+                        "outline": "#73757a",
+                        "error-dim": "#d73357",
+                        "error": "#ff6e84",
+                        "surface-variant": "#22262b",
+                        "error-container": "#a70138",
+                        "on-secondary-container": "#fff7e6",
+                        "secondary": "#ffd709",
+                        "primary-fixed": "#00e3fd",
+                        "surface-container-high": "#1c2025",
+                        "on-tertiary-container": "#ffffff",
+                        "primary-dim": "#00d4ec",
+                        "on-secondary-fixed-variant": "#665500"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Space Grotesk"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-boundary {
+            box-shadow: inset 0 0 0 1px rgba(129, 236, 255, 0.2);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 15px rgba(129, 236, 255, 0.6);
+        }
+        .noise-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary selection:text-on-primary overflow-x-hidden">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-slate-900/60 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] flex justify-between items-center px-8 h-16 w-full">
+<div class="flex items-center gap-2">
+<span class="text-2xl font-bold tracking-widest text-cyan-400 drop-shadow-[0_0_8px_rgba(129,236,255,0.5)] font-['Space_Grotesk'] tracking-tighter uppercase">GuruDev.io</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-cyan-400 border-b-2 border-cyan-400 pb-1 font-['Space_Grotesk'] tracking-tighter uppercase" href="#">Tracks</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase" href="#">Timeline</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors font-['Space_Grotesk'] tracking-tighter uppercase" href="#">Registry</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:bg-white/5 transition-all duration-300 rounded-lg">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 text-slate-400 hover:bg-white/5 transition-all duration-300 rounded-lg">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Sidebar Navigation (Hidden on Mobile) -->
+<aside class="hidden lg:flex flex-col pt-20 pb-8 h-screen w-64 fixed left-0 top-0 z-40 bg-black/80 backdrop-blur-2xl border-r border-cyan-900/30 shadow-[20px_0_50px_rgba(0,0,0,0.5)]">
+<div class="px-6 mb-10">
+<h2 class="text-cyan-400 font-black text-xl font-['Space_Grotesk'] uppercase">Z-AXIS JOURNEY</h2>
+<p class="text-[10px] text-slate-500 tracking-[0.2em] font-bold">GOTHAM_PROT_01</p>
+</div>
+<nav class="flex-1">
+<a class="flex items-center gap-4 bg-yellow-400/10 text-yellow-400 border-l-4 border-yellow-400 p-4 w-full font-['Space_Grotesk'] text-xs font-bold uppercase hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">adjust</span>
+<span>Origin</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 p-4 w-full hover:bg-white/5 font-['Space_Grotesk'] text-xs font-bold uppercase hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span>Blueprints</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 p-4 w-full hover:bg-white/5 font-['Space_Grotesk'] text-xs font-bold uppercase hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">speed</span>
+<span>The Chase</span>
+</a>
+<a class="flex items-center gap-4 text-slate-500 p-4 w-full hover:bg-white/5 font-['Space_Grotesk'] text-xs font-bold uppercase hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span>End Game</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-3 p-3 bg-surface-container-high rounded-lg glow-boundary">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary text-sm" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="text-[10px]">
+<p class="text-on-surface font-bold">TACTICAL_UNIT</p>
+<p class="text-slate-500">B-SYMBOL_01</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 min-h-screen pt-16 relative">
+<div class="noise-texture absolute inset-0 pointer-events-none"></div>
+<!-- Hero Section: The Stand-Off -->
+<section class="relative h-[921px] w-full overflow-hidden flex items-center justify-center">
+<!-- Cinematic Background with Lighting -->
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest via-surface-dim to-background">
+<!-- Bat-Signal Projection -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-secondary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-48 h-48 opacity-20 filter blur-xl animate-pulse">
+<img class="w-full h-full object-contain mix-blend-screen" data-alt="Stylized Batman logo silhouette projected against a dark atmospheric sky with faint rain effects" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH7B51gUN4H6YQ7w1ik3zqIA7mroNJkirjN36Z4-YZNg0B-ra9S5vJBKpWsjUobOgfXvpYIHCb0c0o7_yJbuB_dqpMVJuFcoBcNt2AeOSvBOYclNCHUJL8np2CajmvnADMDE2b_-M5JJazF3tDpFcxCfHcVDHT-mY_htINwM-0xQ1TLIb9j8NYLnX8ZQfOa2AJw9OetT2J7gbBVyBJzYFza6h6z0d_29YZmKLfRdfkPiYWS82u7-JJ0W1jno-P10eyE5ADvYEWoG6C"/>
+</div>
+</div>
+<!-- Falling Bricks Layer (Visual Representation via Overlays) -->
+<div class="absolute inset-0 pointer-events-none z-10">
+<!-- Abstract "Lego Rain" through floating shapes -->
+<div class="absolute top-10 left-[15%] w-8 h-4 bg-primary/40 rounded-sm rotate-12 shadow-lg shadow-primary/20"></div>
+<div class="absolute top-40 right-[20%] w-6 h-6 bg-secondary/40 rounded-sm -rotate-45 shadow-lg shadow-secondary/20"></div>
+<div class="absolute top-[60%] left-[25%] w-10 h-6 bg-tertiary/40 rounded-sm rotate-[110deg] shadow-lg shadow-tertiary/20"></div>
+<div class="absolute top-[30%] right-[10%] w-4 h-8 bg-error/40 rounded-sm -rotate-12 shadow-lg shadow-error/20"></div>
+</div>
+<!-- The Combatants (Left and Right) -->
+<div class="container mx-auto px-8 relative z-20 h-full flex items-center justify-between">
+<!-- Batman Side -->
+<div class="w-1/3 flex flex-col items-center justify-center transform hover:scale-105 transition-transform duration-700">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/10 blur-3xl rounded-full group-hover:bg-primary/20 transition-all"></div>
+<img class="w-full max-w-md h-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative z-10" data-alt="High quality 3D render of a LEGO Batman minifigure in a heroic dark grey suit standing in a dramatic moody Gotham alleyway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHxZKeE4gMGi9waqVAKTK6bwAORwUOTRd25_DolBIw1mOSxgMeP0UKsKbLr-mjkEQ4hSW87z6nMVDbfM8j91zKbZHzJvfhkRCjfnT6jjPi6OdyVKz6yMKBAhMk5Bgx3nVqSIRZqrNerbkHBaXf0qZLMwMbE2UCetrcBh99CcK5AUIm_g52vmOXhv6lA2FpqL9RROvnVgOCrmoKt0XVulbL9Gg8x_nA26i-EXQg6Xpqa7jtaTPmId_Q0aH-PII1wc5FHEua9fufULhe"/>
+<!-- Technical Overlay for Batman -->
+<div class="absolute bottom-0 -left-10 bg-surface-bright/80 backdrop-blur-md p-4 rounded-lg glow-boundary border border-primary/20">
+<p class="text-[10px] text-primary font-bold tracking-widest uppercase mb-1">Subject: Wayne.B</p>
+<div class="h-1 w-24 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full w-4/5 bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Branding Overlay -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-30 w-full px-4">
+<h1 class="text-7xl md:text-9xl font-black font-headline tracking-tighter text-on-surface text-glow-cyan mb-8 uppercase">
+                        GuruDev<span class="text-secondary">.</span>io
+                    </h1>
+<!-- Glassy UI CTA Container -->
+<div class="max-w-xl mx-auto bg-surface-bright/30 backdrop-blur-2xl p-8 rounded-2xl glow-boundary border border-white/5 shadow-2xl">
+<div class="flex items-center justify-center gap-3 mb-6">
+<span class="w-3 h-3 rounded-full bg-secondary shadow-[0_0_8px_#ffd709]"></span>
+<span class="text-xs font-bold tracking-[0.3em] text-on-surface-variant uppercase">Threat Level: High Critical</span>
+</div>
+<p class="text-on-surface-variant mb-10 text-lg leading-relaxed font-light">
+                            Constructing digital solutions in the heart of Gotham. Protocol <span class="text-primary font-mono">0x1-ARCH</span> ready for deployment.
+                        </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6">
+<button class="w-full md:w-auto px-10 py-4 bg-primary text-on-primary rounded-full font-bold text-sm tracking-widest uppercase hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(129,236,255,0.4)] flex items-center justify-center gap-2">
+<span>Initialize Protocol</span>
+<span class="material-symbols-outlined text-lg">bolt</span>
+</button>
+<button class="w-full md:w-auto px-10 py-4 bg-surface-container-high text-on-surface rounded-full font-bold text-sm tracking-widest uppercase hover:bg-surface-bright transition-all border border-white/10 flex items-center justify-center gap-2">
+<span>Decrypt Files</span>
+<span class="material-symbols-outlined text-lg">lock_open</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Joker Side -->
+<div class="w-1/3 flex flex-col items-center justify-center transform hover:scale-105 transition-transform duration-700">
+<div class="relative group">
+<div class="absolute -inset-4 bg-tertiary/10 blur-3xl rounded-full group-hover:bg-tertiary/20 transition-all"></div>
+<img class="w-full max-w-md h-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative z-10" data-alt="High fidelity 3D render of a LEGO Joker minifigure in a classic purple suit with messy green hair, standing in a chaotic neon-lit carnival setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASvg_-pqy5wzAbfaZgdjdCypC54nlV5Q_m6bCLutRA696V0_HVYX43cb75SozcUtsg2pRsW4-rlL8921l3U1WbvywJZ2RvK4e1sthd-selyOvJa-ui7UGupf9r2rCRxnRowDqehzLsmeCawdJaXiUx3SEAQlWfR76Unb_pm1F4pmzeBvpXcdOJ9_grq_hwu7eF2k6BljmIOetjiUHAduFuacdbrvptXjSOwqTxcW0duiFB6YgQVdqexqvcoMnRUwGD7WhhjkOB4m_7"/>
+<!-- Technical Overlay for Joker -->
+<div class="absolute top-0 -right-10 bg-surface-bright/80 backdrop-blur-md p-4 rounded-lg glow-boundary border border-tertiary/20">
+<p class="text-[10px] text-tertiary font-bold tracking-widest uppercase mb-1">Threat: Unknown</p>
+<div class="h-1 w-24 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full w-full bg-tertiary animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold tracking-widest text-slate-500 uppercase">Scroll to Inspect</span>
+<div class="w-[2px] h-12 bg-gradient-to-b from-primary to-transparent"></div>
+</div>
+</section>
+<!-- Bento Grid Sections (High-end UI Pattern) -->
+<section class="container mx-auto px-8 py-24 relative z-20">
+<div class="flex items-center gap-3 mb-12">
+<div class="w-1 h-8 bg-secondary"></div>
+<h2 class="text-3xl font-black font-headline uppercase tracking-tight text-on-surface">System Architecture</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-[800px]">
+<!-- Hero Bento Item -->
+<div class="md:col-span-2 md:row-span-2 bg-surface-container-low rounded-2xl overflow-hidden relative group glow-boundary">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+<img class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-1000" data-alt="Cyberpunk high-tech lab interior with blue neon lights and modular robotic arms assembling complex futuristic structures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuxaCb7YF18rFaGveM4UP1sDLc72wxHVFpntaAhZmgxS30lSMHJCAcMp0UcpxRJYsidlcI5rFi6q6EFLGL5oE0scUwNC64FyTDB5D0VvQyFs3pSuCFkIcRnSne-Ik89lM5nckpBudIhlroxSDFRi4njq1d4mLdOdC7c-HbjRI9ZZ2pNzM4c_HSToa6IRJ2vBy6iQnoNFsMLYCTGbHaUCUnJlPOdKmItnZo1-N__wvTFtJWRe7oKBYVoZK7S2toc1uJ_0oUHa859ioC"/>
+<div class="absolute bottom-0 left-0 p-10 z-20">
+<span class="bg-secondary text-on-secondary px-3 py-1 rounded-sm text-[10px] font-black uppercase mb-4 inline-block tracking-tighter">Priority-01</span>
+<h3 class="text-4xl font-black font-headline text-white mb-4 leading-none uppercase">Neural Construction Engine</h3>
+<p class="text-on-surface-variant max-w-sm mb-6">Advanced physics engine simulating millions of modular interactions per second. Built for the modern architect.</p>
+<button class="flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-xs hover:gap-4 transition-all">
+                            View Blueprint <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Second Bento Item -->
+<div class="md:col-span-2 bg-surface-container-high rounded-2xl p-8 flex flex-col justify-between glow-boundary">
+<div class="flex justify-between items-start">
+<div class="p-4 bg-tertiary/10 rounded-xl border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-3xl">psychology</span>
+</div>
+<div class="text-right">
+<span class="block text-2xl font-black text-white">99.8%</span>
+<span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Efficiency Rating</span>
+</div>
+</div>
+<div>
+<h4 class="text-xl font-bold text-white uppercase mb-2">Cognitive Core</h4>
+<p class="text-sm text-on-surface-variant">Self-healing code patterns designed to withstand Joker-level system chaos.</p>
+</div>
+</div>
+<!-- Third Bento Item -->
+<div class="bg-surface-container-low rounded-2xl p-6 glow-boundary border border-white/5 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<h4 class="text-sm font-bold text-white uppercase tracking-tighter">Data Vault</h4>
+<p class="text-[10px] text-slate-500 uppercase mt-2">128-Bit Encryption</p>
+</div>
+<!-- Fourth Bento Item -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden relative glow-boundary group">
+<img class="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" data-alt="Macro photo of circuit board glowing with intense blue data streams and microchips in sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo8ECIuUScy8yI_9vU1Aiu1VtCo9p5gU2U8-QgX2pmshSmWVOOw5c5NpWTSEpmwSJSvfcq0F9ZikTVyP1-Bws68AlSztv0qKQSdkn08UoSlOGdL5TA1j26vyKN8-N4PrSp7xekJ6BnPYDSunRwBjHapuLSkZUhJodRxVpUQ2XJbTSruy2bFFHzC1y3s_zalJZNdPgkVuuYJedgOlCQlTW1QMwV83wcxZIIQiAAN_i9NgsJvg-LX4pwwCuJT-ZZFRMkJ4TNE25wjrLx"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+<span class="material-symbols-outlined text-white">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 border-t-2 border-purple-500/30 bg-slate-950 glow-boundary shadow-[0_-4px_20px_rgba(194,128,255,0.15)] relative z-50">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start">
+<span class="text-purple-500 font-bold text-xl font-['Space_Grotesk'] tracking-widest">GuruDev.io</span>
+<p class="text-slate-600 font-['Space_Grotesk'] text-[10px] tracking-widest mt-2">© 2024 GURUDEV.IO - CONSTRUCTED IN GOTHAM</p>
+</div>
+<div class="flex gap-8">
+<a class="text-slate-600 hover:text-purple-400 font-['Space_Grotesk'] text-[10px] tracking-widest uppercase transition-all hover:glow-sm" href="#">System Status</a>
+<a class="text-slate-600 hover:text-purple-400 font-['Space_Grotesk'] text-[10px] tracking-widest uppercase transition-all hover:glow-sm" href="#">Encrypted Logs</a>
+<a class="text-slate-600 hover:text-purple-400 font-['Space_Grotesk'] text-[10px] tracking-widest uppercase transition-all hover:glow-sm" href="#">Neural Link</a>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full border border-purple-500/30 flex items-center justify-center text-slate-500 hover:text-purple-400 hover:border-purple-400 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-sm">terminal</span>
+</div>
+<div class="w-8 h-8 rounded-full border border-purple-500/30 flex items-center justify-center text-slate-500 hover:text-purple-400 hover:border-purple-400 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-sm">hub</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Stud Status Indicators (Signature Component) -->
+<div class="fixed bottom-8 right-8 z-[100] flex flex-col gap-4">
+<div class="flex items-center gap-3 bg-surface-container-high p-2 pr-4 rounded-full glow-boundary border border-white/5 shadow-2xl">
+<div class="w-4 h-4 rounded-full bg-secondary shadow-[0_0_10px_#ffd709]"></div>
+<span class="text-[10px] font-black text-on-surface uppercase tracking-tighter">System Nominal</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-high p-2 pr-4 rounded-full glow-boundary border border-white/5 shadow-2xl">
+<div class="w-4 h-4 rounded-full bg-tertiary shadow-[0_0_10px_#c280ff]"></div>
+<span class="text-[10px] font-black text-on-surface uppercase tracking-tighter">Chaos Filter Active</span>
+</div>
+</div>
+</body></html>
